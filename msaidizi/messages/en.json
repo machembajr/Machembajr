@@ -1,0 +1,454 @@
+{
+ "common": {
+  "sample": "Sample"
+ },
+ "nav": {
+  "admin": "Expert review",
+  "home": "Home",
+  "tenders": "Tenders",
+  "documents": "Documents",
+  "profile": "Profile"
+ },
+ "welcome": {
+  "headline": "Find tenders. Know if you qualify. See what is missing.",
+  "sub": "Msaidizi reads public works tenders for you and checks them against your company profile.",
+  "cta": "Create a free account",
+  "login": "Log in",
+  "doesTitle": "What Msaidizi does",
+  "does1": "Lists tenders checked by a procurement expert, with the page each requirement comes from.",
+  "does2": "Tells you Yes, Not yet or No, and exactly what is met, missing or unclear.",
+  "does3": "Keeps your documents in a private vault and reminds you before they expire.",
+  "doesNotTitle": "What Msaidizi never does",
+  "not1": "It never promises that you will win a tender.",
+  "not2": "It never asks for your NeST password and never submits bids for you.",
+  "not3": "It never invents requirements. If unsure, it says “Check manually”.",
+  "privacy": "Your company data is private. Only your company can see it."
+ },
+ "auth": {
+  "loginTitle": "Log in",
+  "signupTitle": "Create your account",
+  "email": "Email",
+  "password": "Password",
+  "wait": "Please wait…",
+  "login": "Log in",
+  "signup": "Sign up",
+  "magicTitle": "Email me a login link instead",
+  "magicSend": "Send login link",
+  "magicSent": "If an account exists for that email, a login link is on its way.",
+  "noAccount": "No account yet?",
+  "haveAccount": "Already have an account?",
+  "fullName": "Your full name",
+  "passwordHint": "At least 8 characters.",
+  "language": "Language",
+  "accept": "I agree to the terms of use and to Msaidizi storing my company data privately, as described in the data protection notice (Personal Data Protection Act, 2022).",
+  "checkEmailTitle": "Check your email",
+  "checkEmail": "We sent you a confirmation link. Open it to activate your account.",
+  "errors": {
+   "missing": "Enter your email and password.",
+   "invalid": "Wrong email or password.",
+   "link": "That link is invalid or has expired. Try again.",
+   "terms": "Please accept the terms to continue.",
+   "weak": "Use a valid email and a password of at least 8 characters.",
+   "failed": "Could not create the account. Try again or use another email."
+  }
+ },
+ "start": {
+  "title": "Set up your company",
+  "subtitle": "Takes about 10 minutes. You can stop and continue later.",
+  "error": "Could not create the company. Check the name and try again.",
+  "name": "Company name",
+  "region": "Region",
+  "referral": "How did you hear about Msaidizi?",
+  "submit": "Continue",
+  "referrals": {
+   "friend": "Friend or colleague",
+   "association": "Contractors association",
+   "crb_training": "CRB training",
+   "social_media": "Social media",
+   "bank": "Bank",
+   "other": "Other"
+  }
+ },
+ "profile": {
+  "title": "Company profile",
+  "completeness": "Profile {pct}% complete",
+  "done": "Done",
+  "todo": "To do",
+  "signOut": "Sign out",
+  "choose": "Choose…",
+  "classN": "Class {c}",
+  "moneyPlaceholder": "e.g. 350,000,000 or 350m",
+  "moneyHint": "Amount in TZS. You can type 350m or 1.2b.",
+  "step": "Step {step} of {total}",
+  "saved": "Saved.",
+  "save": "Save",
+  "saveNext": "Save and continue",
+  "next": "Next",
+  "finish": "Finish",
+  "later": "I will finish later",
+  "specialGroupHint": "Some tenders are reserved for registered special groups.",
+  "legalDocs": "Upload your tax clearance, business licence, NSSF, WCF and other certificates in the document vault so Msaidizi can check expiry dates.",
+  "openVault": "Open document vault",
+  "sampleRow": "SAMPLE",
+  "delete": "Delete",
+  "sections": {
+   "basics": {
+    "title": "Company details",
+    "hint": "Name, BRELA number, TIN, location"
+   },
+   "crb": {
+    "title": "CRB registration",
+    "hint": "Category and class"
+   },
+   "legal": {
+    "title": "Tax and legal",
+    "hint": "Special group status and compliance documents"
+   },
+   "projects": {
+    "title": "Experience",
+    "hint": "Completed and ongoing projects"
+   },
+   "staff": {
+    "title": "Key staff",
+    "hint": "Engineers, foremen, qualifications"
+   },
+   "equipment": {
+    "title": "Equipment",
+    "hint": "Owned or leased plant and machinery"
+   },
+   "finances": {
+    "title": "Finances",
+    "hint": "Turnover by year and credit lines"
+   }
+  },
+  "lists": {
+   "crb": "CRB registrations",
+   "projects": "Projects",
+   "staff": "Staff",
+   "equipment": "Equipment",
+   "financials": "Annual turnover",
+   "credit": "Credit lines"
+  },
+  "add": {
+   "crb": "Add CRB registration",
+   "projects": "Add project",
+   "staff": "Add staff member",
+   "equipment": "Add equipment",
+   "financials": "Add a year of turnover",
+   "credit": "Add credit line",
+   "save": "Add"
+  },
+  "errors": {
+   "field": "Check this field: {field}",
+   "duplicate": "This entry already exists (for example, the same year twice).",
+   "failed": "Could not save. Try again."
+  },
+  "fields": {
+   "name": "Name",
+   "brela_reg_no": "BRELA registration no.",
+   "tin": "TIN",
+   "vat_no": "VAT no.",
+   "region": "Region",
+   "district": "District",
+   "address": "Address",
+   "special_group": "Special group status",
+   "category": "Category",
+   "class": "Class",
+   "reg_no": "Registration no.",
+   "expiry_date": "Expiry date",
+   "client": "Client",
+   "value_tzs": "Contract value (TZS)",
+   "status": "Status",
+   "role": "Your role",
+   "start_date": "Start date",
+   "end_date": "End date",
+   "remaining_value_tzs": "Remaining value (TZS)",
+   "position": "Position",
+   "qualification": "Qualification",
+   "years_experience": "Years of experience",
+   "professional_body": "Professional body (ERB, AQRB…)",
+   "type": "Type",
+   "quantity": "Quantity",
+   "capacity": "Capacity",
+   "ownership": "Owned or leased",
+   "year": "Year",
+   "turnover_tzs": "Turnover (TZS)",
+   "bank": "Bank",
+   "amount_tzs": "Amount (TZS)",
+   "valid_until": "Valid until"
+  },
+  "options": {
+   "crbCategory": {
+    "building": "Building",
+    "civil": "Civil",
+    "electrical": "Electrical",
+    "mechanical": "Mechanical",
+    "specialist": "Specialist"
+   },
+   "projectStatus": {
+    "completed": "Completed",
+    "ongoing": "Ongoing"
+   },
+   "projectRole": {
+    "main": "Main contractor",
+    "sub": "Subcontractor",
+    "jv": "Joint venture partner"
+   },
+   "ownership": {
+    "owned": "Owned",
+    "leased": "Leased"
+   },
+   "specialGroup": {
+    "none": "Not a special group",
+    "women": "Women group",
+    "youth": "Youth group",
+    "pwd": "Persons with disabilities",
+    "elderly": "Elderly group"
+   }
+  }
+ },
+ "documents": {
+  "title": "Document vault",
+  "subtitle": "Private to your company. We remind you 30 and 7 days before expiry.",
+  "deleted": "Document deleted.",
+  "add": "Add a document",
+  "type": "Document type",
+  "docTitle": "Title",
+  "file": "File (PDF or photo)",
+  "fileHint": "Up to 10 MB. Optional: you can add the file later.",
+  "issue": "Issue date",
+  "expiry": "Expiry date",
+  "save": "Save document",
+  "saving": "Saving…",
+  "added": "Document saved.",
+  "choose": "Choose…",
+  "errors": {
+   "tooBig": "The file is larger than 10 MB.",
+   "type": "Use a PDF, JPG, PNG or WEBP file.",
+   "upload": "Upload failed. Check your connection and try again.",
+   "invalid": "Check the fields and try again.",
+   "dates": "The expiry date must be after the issue date."
+  },
+  "empty": "No documents yet. Start with your tax clearance and CRB certificate.",
+  "expired": "Expired",
+  "expiresIn": "Expires in {days} days",
+  "valid": "Valid",
+  "noExpiry": "No expiry",
+  "sample": "SAMPLE",
+  "issued": "Issued",
+  "expires": "Expires",
+  "open": "Open file",
+  "noFile": "No file attached",
+  "delete": "Delete"
+ },
+ "tenders": {
+  "title": "Tenders",
+  "subtitle": "Only tenders checked by a procurement expert are listed.",
+  "verified": "Expert-verified",
+  "closed": "Closed",
+  "daysLeft": "{days} days left",
+  "sample": "SAMPLE",
+  "valueNotStated": "Value not stated",
+  "classReq": "{cat} Class {c}+",
+  "cat": {
+   "building": "Building",
+   "civil": "Civil",
+   "electrical": "Electrical",
+   "mechanical": "Mechanical",
+   "specialist": "Specialist"
+  },
+  "closes": "Closes",
+  "filters": "Filters",
+  "search": "Search title",
+  "sector": "Sector",
+  "all": "All",
+  "region": "Region",
+  "buyer": "Buyer",
+  "category": "CRB category",
+  "myClass": "My CRB class",
+  "classN": "Class {c}",
+  "closingWithin": "Closing within",
+  "any": "Any time",
+  "nDays": "{d} days",
+  "showClosed": "Show closed",
+  "no": "No",
+  "yes": "Yes",
+  "valueMin": "Min value (TZS)",
+  "valueMax": "Max value (TZS)",
+  "includeUnstated": "Include “Value not stated”",
+  "apply": "Apply",
+  "clear": "Clear",
+  "count": "{n, plural, =0 {No tenders} one {1 tender} other {# tenders}}",
+  "empty": "No tenders match. Try fewer filters."
+ },
+ "tender": {
+  "back": "Tenders",
+  "verified": "Expert-verified",
+  "closed": "Closed",
+  "sample": "SAMPLE",
+  "buyer": "Buyer",
+  "ref": "Reference",
+  "closing": "Closing",
+  "daysLeft": "{days} days left",
+  "value": "Estimated value",
+  "valueNotStated": "Value not stated",
+  "crb": "CRB class",
+  "classReq": "{cat} Class {c} or higher",
+  "cat": {
+   "building": "Building",
+   "civil": "Civil",
+   "electrical": "Electrical",
+   "mechanical": "Mechanical",
+   "specialist": "Specialist"
+  },
+  "notStated": "Not stated",
+  "bidSecurity": "Bid security",
+  "guarantee": "Bank guarantee",
+  "security": {
+   "guarantee": "Bank guarantee",
+   "declaration": "Bid-securing declaration (no bank guarantee)",
+   "none": "None",
+   "not_stated": "Not stated"
+  },
+  "siteVisit": "Site visit / pre-bid",
+  "mandatory": "mandatory",
+  "clarification": "Clarification deadline",
+  "jv": "Joint ventures allowed",
+  "specialGroups": "Reserved for special groups",
+  "method": "Method",
+  "region": "Region",
+  "tri": {
+   "yes": "Yes",
+   "no": "No",
+   "not_stated": "Not stated"
+  },
+  "checkError": "Could not run the check. Try again.",
+  "changed": "The requirements changed after your last check. Run “Can I bid?” again.",
+  "lastCheck": "Your last check",
+  "seeResult": "see result",
+  "verdict": {
+   "yes": "Yes",
+   "not_yet": "Not yet",
+   "no": "No"
+  },
+  "label": {
+   "good_fit": "Good fit",
+   "needs_partner": "Needs partner",
+   "too_large": "Too large for now",
+   "check_manually": "Check manually"
+  },
+  "canIBid": "Can I bid?",
+  "checking": "Checking…",
+  "disclaimer": "Guidance only, based on your profile and the expert-approved requirements. It is not a guarantee. Always read the full tender.",
+  "keyFacts": "Key facts",
+  "requirements": "Requirements",
+  "noRequirements": "No approved requirements yet. Read the tender yourself.",
+  "kind": {
+   "crb_registration": "CRB registration",
+   "experience": "Similar experience",
+   "turnover": "Turnover",
+   "credit": "Credit / liquid assets",
+   "staff": "Key staff",
+   "equipment": "Equipment",
+   "document": "Document",
+   "bid_security": "Bid security",
+   "key_date": "Key date",
+   "eligibility": "Eligibility",
+   "other": "Other"
+  },
+  "optional": "Optional",
+  "files": "Tender documents",
+  "document": "Document",
+  "addendum": "addendum",
+  "source": "Original source",
+  "noSubmit": "Msaidizi does not submit bids. Submit through NeST or as the tender instructs. Never share your NeST password."
+ },
+ "citation": {
+  "none": "No source given",
+  "source": "Source",
+  "page": "page {page}",
+  "unverified": "quote not verified"
+ },
+ "check": {
+  "title": "Can I bid?",
+  "back": "Tender",
+  "stale": "The tender requirements changed after this check. Run it again.",
+  "canIBid": "Can I bid?",
+  "verdict": {
+   "yes": "Yes",
+   "not_yet": "Not yet",
+   "no": "No"
+  },
+  "label": {
+   "good_fit": "Good fit",
+   "needs_partner": "Needs partner",
+   "too_large": "Too large for now",
+   "check_manually": "Check manually"
+  },
+  "met": "Met",
+  "missing": "Missing",
+  "unclear": "Unclear",
+  "sample": "SAMPLE",
+  "whatNext": "What to do next",
+  "next": {
+   "documents": "Upload or renew the missing documents in your vault.",
+   "profile": "Complete your profile so we can check every requirement.",
+   "renewCrb": "Renew your CRB registration before the closing date.",
+   "partner": "Consider a joint-venture partner who covers the gaps (partner matching is coming later).",
+   "manual": "Read the tender clauses marked “Unclear” and confirm them yourself.",
+   "prepare": "Prepare the bid security and note the key dates below.",
+   "readAll": "Read the full tender document before you bid."
+  },
+  "group": {
+   "missing": "Missing",
+   "unclear": "Unclear: check manually",
+   "met": "Met"
+  },
+  "kind": {
+   "crb_registration": "CRB registration",
+   "experience": "Similar experience",
+   "turnover": "Turnover",
+   "credit": "Credit / liquid assets",
+   "staff": "Key staff",
+   "equipment": "Equipment",
+   "document": "Document",
+   "bid_security": "Bid security",
+   "key_date": "Key date",
+   "eligibility": "Eligibility",
+   "other": "Other",
+   "value_limit": "Tender value vs your class limit"
+  },
+  "optional": "Optional",
+  "partnerCould": "A joint-venture partner could cover this.",
+  "toPrepare": "To prepare",
+  "disclaimer": "This is guidance, not a guarantee that you qualify or will win. It uses only expert-approved requirements and your own profile data. Always read the full tender.",
+  "checkedAt": "Checked {date} · rules {v}",
+  "checking": "Checking…",
+  "recheck": "Check again"
+ },
+ "home": {
+  "welcome": "Your profile is set up. Check a tender to see if you can bid.",
+  "title": "Home",
+  "profile": "Profile",
+  "expired": "Expired docs",
+  "expiring": "Expiring in 30 days",
+  "completeProfile": "Complete your profile",
+  "markRead": "Mark all read",
+  "alerts": "Alerts",
+  "noteExpired": "“{title}” expired on {date}. Renew it.",
+  "noteExpiring": "“{title}” expires in {days} days.",
+  "docsAttention": "Documents needing attention",
+  "inDays": "{days} days",
+  "allTenders": "All tenders",
+  "closingSoon": "Closing in the next 14 days",
+  "noClosing": "No published tenders closing in the next 14 days.",
+  "recentChecks": "Your recent checks",
+  "label": {
+   "good_fit": "Good fit",
+   "needs_partner": "Needs partner",
+   "too_large": "Too large for now",
+   "check_manually": "Check manually"
+  },
+  "expiredBadge": "Expired"
+ }
+}

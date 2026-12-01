@@ -1,6 +1,6 @@
-# Msaidizi: v1 plan (DRAFT, awaiting approval)
+# Msaidizi: v1 plan
 
-Status: plan only. No code until approved.
+Status: approved on 2026-12-01 and built. See `msaidizi/README.md` for the implementation, tests and launch checklist.
 
 ---
 
