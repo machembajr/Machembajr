@@ -30,8 +30,8 @@ export default async function Queue({ searchParams }: PageProps<"/admin">) {
           </Link>
         ))}
       </div>
-      <ul className="space-y-2">
-        {(tenders ?? []).length === 0 && <Empty>No tenders in this state.</Empty>}
+      <ul className="grid gap-2 md:grid-cols-2">
+        {(tenders ?? []).length === 0 && <li className="md:col-span-2"><Empty>No tenders in this state.</Empty></li>}
         {(tenders ?? []).map((t) => {
           const reqs = (t.tender_requirements ?? []) as { review_status: string }[];
           const drafts = reqs.filter((r) => r.review_status === "ai_draft").length;

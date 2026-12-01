@@ -13,7 +13,7 @@ const items = [
 export function BottomNav({ labels }: { labels: Record<(typeof items)[number]["key"], string> }) {
   const path = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white pb-[env(safe-area-inset-bottom)]">
+    <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className="mx-auto grid max-w-2xl grid-cols-4">
         {items.map((it) => {
           const active = it.href === "/app" ? path === "/app" : path.startsWith(it.href);
@@ -25,6 +25,31 @@ export function BottomNav({ labels }: { labels: Record<(typeof items)[number]["k
                 className={cx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium", active ? "text-brand" : "text-muted")}
               >
                 <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d={it.icon} />
+                </svg>
+                {labels[it.key]}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+/** The same navigation as a horizontal bar, for tablets and laptops. */
+export function TopNav({ labels }: { labels: Record<(typeof items)[number]["key"], string> }) {
+  const path = usePathname();
+  return (
+    <nav className="hidden md:block" aria-label="Main">
+      <ul className="flex gap-1">
+        {items.map((it) => {
+          const active = it.href === "/app" ? path === "/app" : path.startsWith(it.href);
+          return (
+            <li key={it.key}>
+              <Link href={it.href} aria-current={active ? "page" : undefined}
+                className={cx("inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold", active ? "bg-brand/10 text-brand" : "text-muted hover:bg-paper")}>
+                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d={it.icon} />
                 </svg>
                 {labels[it.key]}

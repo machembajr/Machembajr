@@ -1,5 +1,6 @@
 import { Field, Input, Select } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
+import { MoneyInput } from "@/components/MoneyInput";
 import { CRB_CATEGORIES, REGIONS } from "@/lib/profile";
 import { roman } from "@/lib/format";
 import { isoToEatInput } from "@/lib/admin-params";
@@ -46,7 +47,7 @@ export function TenderForm({ action, tender, buyers, submit }: {
       <Field label="Lowest CRB class accepted" hint="'Class V and above' → V">
         <Select name="crb_class_required" defaultValue={v(tender, "crb_class_required")}><option value="">Not stated</option>{[1, 2, 3, 4, 5, 6, 7].map((c) => <option key={c} value={c}>Class {roman(c)}</option>)}</Select>
       </Field>
-      <Field label="Estimated value (TZS)" hint="Leave empty if the tender does not state it"><Input name="estimated_value_tzs" defaultValue={v(tender, "estimated_value_tzs")} inputMode="decimal" /></Field>
+      <Field label="Estimated value (TZS)" hint="Leave empty if the tender does not state it"><MoneyInput name="estimated_value_tzs" defaultValue={v(tender, "estimated_value_tzs") || null} /></Field>
       <Field label="Closing (EAT)"><Input name="closing_at" type="datetime-local" defaultValue={isoToEatInput(v(tender, "closing_at"))} /></Field>
       <Field label="Clarification deadline (EAT)"><Input name="clarification_deadline" type="datetime-local" defaultValue={isoToEatInput(v(tender, "clarification_deadline"))} /></Field>
       <Field label="Site visit / pre-bid (EAT)"><Input name="site_visit_at" type="datetime-local" defaultValue={isoToEatInput(v(tender, "site_visit_at"))} /></Field>
@@ -58,7 +59,7 @@ export function TenderForm({ action, tender, buyers, submit }: {
           <option value="not_stated">Not stated</option><option value="guarantee">Bank guarantee</option><option value="declaration">Bid-securing declaration</option><option value="none">None</option>
         </Select>
       </Field>
-      <Field label="Bid security amount (TZS)"><Input name="bid_security_amount_tzs" defaultValue={v(tender, "bid_security_amount_tzs")} inputMode="decimal" /></Field>
+      <Field label="Bid security amount (TZS)"><MoneyInput name="bid_security_amount_tzs" defaultValue={v(tender, "bid_security_amount_tzs") || null} /></Field>
       <Field label="Bid validity (days)"><Input name="bid_validity_days" type="number" defaultValue={v(tender, "bid_validity_days")} /></Field>
       <Field label="Published on source"><Input name="published_on_source_at" type="date" defaultValue={v(tender, "published_on_source_at")} /></Field>
       <div className="sm:col-span-2"><SubmitButton className="w-full">{submit}</SubmitButton></div>

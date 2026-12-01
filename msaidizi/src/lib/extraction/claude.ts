@@ -21,7 +21,8 @@ export async function extractWithClaude(input: {
   tenderTitle: string;
 }): Promise<{ data: Extraction; usage: { input: number; output: number }; mode: "text" | "pdf" }> {
   if (!aiConfigured()) throw new ExtractionError("ANTHROPIC_API_KEY is not set on the server.");
-  const client = new Anthropic();
+  // Stay inside the serverless time limit (5 min): one request of at most ~4.5 min, one retry for quick failures.
+  const client = new Anthropic({ timeout: 270_000, maxRetries: 1 });
   const mode: "text" | "pdf" = input.pdfBase64 ? "pdf" : "text";
 
   const content: Anthropic.Beta.BetaContentBlockParam[] =
@@ -53,6 +54,7 @@ export async function extractWithClaude(input: {
       messages: [{ role: "user", content }],
     });
   } catch (e) {
+    if (e instanceof Anthropic.APIConnectionTimeoutError) throw new ExtractionError("The AI took too long on this document. Try again, or upload the key sections (Bid Data Sheet and Section III) as a smaller PDF.");
     if (e instanceof Anthropic.AuthenticationError) throw new ExtractionError("The Claude API key was rejected.");
     if (e instanceof Anthropic.RateLimitError) throw new ExtractionError("Claude API rate limit reached. Try again in a minute.");
     if (e instanceof Anthropic.BadRequestError) throw new ExtractionError(`Claude API rejected the request: ${e.message}`);

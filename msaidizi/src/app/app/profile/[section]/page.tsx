@@ -4,18 +4,20 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { requireCompany } from "@/lib/auth";
 import { LISTS, REGIONS, SECTION_LISTS, SECTIONS, SPECIAL_GROUPS, type FieldDef, type Section } from "@/lib/profile";
 import { fmtDate, roman, tzs } from "@/lib/format";
-import { addListRow, deleteListRow, finishWizardStep, updateBasics, updateLegal } from "../../actions";
+import { addListRow, deleteListRow, updateListRow, finishWizardStep, updateBasics, updateLegal } from "../../actions";
 import { Button, Card, Field, Input, LinkButton, Notice, PageHeader, Select, SectionTitle } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
+import { MoneyInput } from "@/components/MoneyInput";
 
 type T = Awaited<ReturnType<typeof getTranslations<"profile">>>;
 
-function FieldInput({ f, t }: { f: FieldDef; t: T }) {
+function FieldInput({ f, t, value }: { f: FieldDef; t: T; value?: unknown }) {
   const common = { name: f.name, required: f.required };
+  const dv = value === null || value === undefined ? "" : String(value);
   switch (f.type) {
     case "select":
       return (
-        <Select {...common} defaultValue="">
+        <Select {...common} defaultValue={dv}>
           {!f.required && <option value="">–</option>}
           {f.required && <option value="" disabled>{t("choose")}</option>}
           {f.options!.map((o) => <option key={o} value={o}>{t(`options.${f.optionSet}.${o}` as "options.ownership.owned")}</option>)}
@@ -23,20 +25,20 @@ function FieldInput({ f, t }: { f: FieldDef; t: T }) {
       );
     case "class":
       return (
-        <Select {...common} defaultValue="">
+        <Select {...common} defaultValue={dv}>
           <option value="" disabled>{t("choose")}</option>
           {[1, 2, 3, 4, 5, 6, 7].map((c) => <option key={c} value={c}>{t("classN", { c: roman(c) })}</option>)}
         </Select>
       );
     case "date":
-      return <Input {...common} type="date" />;
+      return <Input {...common} type="date" defaultValue={dv} />;
     case "int":
     case "year":
-      return <Input {...common} type="number" inputMode="numeric" min={f.type === "year" ? 1990 : 0} max={f.type === "year" ? 2100 : undefined} />;
+      return <Input {...common} type="number" inputMode="numeric" min={f.type === "year" ? 1990 : 0} max={f.type === "year" ? 2100 : undefined} defaultValue={dv} />;
     case "money":
-      return <Input {...common} inputMode="decimal" placeholder={t("moneyPlaceholder")} />;
+      return <MoneyInput {...common} defaultValue={dv || null} />;
     default:
-      return <Input {...common} maxLength={300} />;
+      return <Input {...common} maxLength={300} defaultValue={dv} />;
   }
 }
 
@@ -77,7 +79,7 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
     : sp.error ? t("errors.failed") : null;
 
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <PageHeader
         title={t(`sections.${s}.title`)}
         subtitle={wizard ? t("step", { step, total: SECTIONS.length }) : t(`sections.${s}.hint`)}
@@ -153,12 +155,28 @@ export default async function SectionPage({ params, searchParams }: PageProps<"/
                       ) : null;
                     })}
                   </dl>
-                  <form action={deleteListRow} className="pt-1 text-right">
-                    <input type="hidden" name="list" value={def.key} />
-                    <input type="hidden" name="id" value={String(r.id)} />
-                    {wizard && <input type="hidden" name="wizard" value="1" />}
-                    <button className="min-h-9 text-sm font-medium text-bad">{t("delete")}</button>
-                  </form>
+                  <div className="flex items-start justify-between gap-2 border-t border-line pt-1">
+                    <details className="flex-1">
+                      <summary className="inline-flex min-h-9 items-center text-sm font-semibold text-brand">✎ {t("edit")}</summary>
+                      <form action={updateListRow} className="mt-2 space-y-3">
+                        <input type="hidden" name="list" value={def.key} />
+                        <input type="hidden" name="id" value={String(r.id)} />
+                        {wizard && <input type="hidden" name="wizard" value="1" />}
+                        {def.fields.map((f) => (
+                          <Field key={f.name} label={t(`fields.${f.name}` as "fields.name") + (f.required ? " *" : "")}>
+                            <FieldInput f={f} t={t} value={r[f.name]} />
+                          </Field>
+                        ))}
+                        <SubmitButton className="w-full">{t("saveChanges")}</SubmitButton>
+                      </form>
+                    </details>
+                    <form action={deleteListRow}>
+                      <input type="hidden" name="list" value={def.key} />
+                      <input type="hidden" name="id" value={String(r.id)} />
+                      {wizard && <input type="hidden" name="wizard" value="1" />}
+                      <button className="min-h-9 text-sm font-medium text-bad">{t("delete")}</button>
+                    </form>
+                  </div>
                 </Card>
               </li>
             ))}

@@ -11,7 +11,7 @@ export default async function StartPage({ searchParams }: PageProps<"/app/start"
   const sp = await searchParams;
   const t = await getTranslations("start");
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
       {sp.error && <Notice tone="bad">{t("error")}</Notice>}
       <Card>

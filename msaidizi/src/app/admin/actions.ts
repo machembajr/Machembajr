@@ -143,6 +143,11 @@ export async function runExtraction(fd: FormData) {
   const chars = pages.reduce((s, p) => s + p.trim().length, 0);
   const scanned = chars < 50 * Math.max(1, pages.length);
 
+  // Runs cut off by a platform timeout never finish: mark them failed so the tender is not stuck.
+  const staleBefore = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+  await supabase.from("extraction_runs").update({ status: "failed", error: "Timed out", finished_at: new Date().toISOString() })
+    .eq("tender_id", tenderId).eq("status", "running").lt("started_at", staleBefore);
+
   const { data: run } = await supabase.from("extraction_runs").insert({
     tender_id: tenderId, tender_file_ids: [fileId], model: MODEL, prompt_version: PROMPT_VERSION,
     input_mode: scanned ? "pdf" : "text", status: "running", started_by: user.id,
@@ -170,6 +175,9 @@ export async function runExtraction(fd: FormData) {
         reviewer_note: c.note, review_status: "ai_draft", is_sample: tender.is_sample,
       };
     });
+    // Re-running replaces this file's earlier unreviewed AI drafts; anything the expert reviewed stays.
+    await supabase.from("tender_requirements").delete()
+      .eq("tender_id", tenderId).eq("source_file_id", fileId).eq("review_status", "ai_draft");
     if (reqRows.length) {
       const { error } = await supabase.from("tender_requirements").insert(reqRows);
       if (error) throw new ExtractionError("Could not save requirements: " + error.message);
@@ -220,6 +228,18 @@ export async function reviewRequirement(fd: FormData) {
   }).eq("id", id);
   await markChangedIfLive(supabase, tenderId);
   redirect(`/admin/tenders/${tenderId}#req-${id}`);
+}
+
+/** Approve, in one click, the AI drafts whose quote was found on the cited page and that the AI marked high confidence. */
+export async function approveVerified(fd: FormData) {
+  const { supabase, user } = await requireStaff();
+  const tenderId = String(fd.get("tender_id"));
+  const { data } = await supabase.from("tender_requirements")
+    .update({ review_status: "approved", reviewed_by: user.id, reviewed_at: new Date().toISOString() })
+    .eq("tender_id", tenderId).eq("review_status", "ai_draft").eq("citation_verified", true).eq("confidence", "high")
+    .select("id");
+  await markChangedIfLive(supabase, tenderId);
+  redirect(`/admin/tenders/${tenderId}?bulk=${data?.length ?? 0}#review`);
 }
 
 function requirementFromForm(fd: FormData) {
@@ -343,4 +363,16 @@ export async function addBuyer(fd: FormData) {
     region: str(fd, "region"),
   });
   redirect(`/admin/reference?${error ? "error=buyer" : "saved=1"}`);
+}
+
+// ---- Team ----------------------------------------------------------------------
+
+export async function setStaffRole(fd: FormData) {
+  const { supabase, role } = await requireStaff();
+  if (role !== "admin") redirect("/admin/team?msg=role");
+  const email = str(fd, "email", 200);
+  const newRole = oneOf(str(fd, "role"), ["admin", "reviewer", "none"], "reviewer");
+  if (!email) redirect("/admin/team?msg=email");
+  const { data, error } = await supabase.rpc("set_staff_role", { p_email: email, p_role: newRole });
+  redirect(`/admin/team?msg=${error ? "failed" : String(data)}`);
 }

@@ -81,6 +81,18 @@ async function companyA() {
     assert(/Yes/.test(b) && /Good fit/.test(b), "after renewing: classroom becomes Yes · Good fit");
     await shot(page, "A-07-check-yes");
 
+    // Edit the document: fix a wrongly typed expiry date and title
+    await page.goto(`${BASE}/app/documents`);
+    const card = page.locator("li", { hasText: "E2E SAMPLE Tax clearance" });
+    await card.locator("summary:has-text('Edit')").click();
+    await card.locator("input[name=title]").fill("E2E SAMPLE Tax clearance (edited)");
+    await card.locator("input[name=expiry_date]").fill("2027-06-30");
+    await card.locator("button:has-text('Save changes')").click();
+    await page.waitForSelector("text=Changes saved.", { timeout: 30000 });
+    await page.reload();
+    assert(await page.locator("text=E2E SAMPLE Tax clearance (edited)").count() > 0, "document title and date edited");
+    assert(await page.locator("li", { hasText: "(edited)" }).locator("text=30 Jun 2027").count() > 0, "new expiry date shown");
+
     // Clean up the uploaded doc
     await page.goto(`${BASE}/app/documents`);
     await page.locator("li", { hasText: "E2E SAMPLE Tax clearance" }).locator("button:has-text('Delete')").click();
@@ -90,11 +102,18 @@ async function companyA() {
     // Profile: add + delete a staff member
     await page.goto(`${BASE}/app/profile/staff`);
     await page.click("summary:has-text('Add staff member')");
-    await page.fill("form:has(input[value=staff]) input[name=name]", "E2E Quantity Surveyor");
-    await page.fill("form:has(input[value=staff]) input[name=position]", "Quantity Surveyor");
-    await page.fill("form:has(input[value=staff]) input[name=years_experience]", "6");
-    await Promise.all([page.waitForURL(/saved=1/), page.click("form:has(input[value=staff]) button[type=submit]")]);
+    await page.fill("details:has(summary:has-text('Add staff member')) form input[name=name]", "E2E Quantity Surveyor");
+    await page.fill("details:has(summary:has-text('Add staff member')) form input[name=position]", "Quantity Surveyor");
+    await page.fill("details:has(summary:has-text('Add staff member')) form input[name=years_experience]", "6");
+    await Promise.all([page.waitForURL(/saved=1/), page.click("details:has(summary:has-text('Add staff member')) form button[type=submit]")]);
     assert(await page.locator("text=E2E Quantity Surveyor").count() > 0, "staff member added");
+    const row = page.locator("li", { hasText: "E2E Quantity Surveyor" });
+    await row.locator("summary:has-text('Edit')").click();
+    await row.locator("input[name=years_experience]").fill("9");
+    await row.locator("button:has-text('Save changes')").click();
+    await page.waitForFunction(() => /Years of experience\s*9\b/.test(document.querySelector("main")?.innerText ?? ""), null, { timeout: 30000 });
+    const rowText = await page.locator("main li", { hasText: "E2E Quantity Surveyor" }).last().innerText();
+    assert(/Years of experience\s*9\b/.test(rowText), "staff member edited (years 6 → 9)");
     await page.locator("li", { hasText: "E2E Quantity Surveyor" }).locator("button:has-text('Delete')").click();
     await page.waitForLoadState("networkidle");
     assert(await page.locator("text=E2E Quantity Surveyor").count() === 0, "staff member deleted");
@@ -152,9 +171,9 @@ async function newUser() {
       await page.fill("input[name=tin]", "123456789");
       await Promise.all([page.waitForURL(/profile\/crb\?wizard=1/), page.click("button[type=submit]")]);
       assert(true, "wizard moves to CRB step");
-      await page.selectOption("form:has(input[value=crb]) select[name=category]", "building");
-      await page.selectOption("form:has(input[value=crb]) select[name=class]", "6");
-      await Promise.all([page.waitForURL(/saved=1/), page.click("form:has(input[value=crb]) button[type=submit]")]);
+      await page.selectOption("details:has(summary:has-text('Ongeza usajili wa CRB')) form select[name=category]", "building");
+      await page.selectOption("details:has(summary:has-text('Ongeza usajili wa CRB')) form select[name=class]", "6");
+      await Promise.all([page.waitForURL(/saved=1/), page.click("details:has(summary:has-text('Ongeza usajili wa CRB')) form button[type=submit]")]);
       assert(await page.locator("text=Daraja la VI").count() > 0, "CRB registration saved");
       await shot(page, "N-02-wizard-crb"); await noHScroll(page, "wizard");
       for (let i = 0; i < 6; i++) {
