@@ -1,0 +1,454 @@
+{
+ "common": {
+  "sample": "Mfano"
+ },
+ "nav": {
+  "admin": "Ukaguzi wa mtaalamu",
+  "home": "Mwanzo",
+  "tenders": "Zabuni",
+  "documents": "Hati",
+  "profile": "Wasifu"
+ },
+ "welcome": {
+  "headline": "Pata zabuni. Jua kama unastahili. Ona kinachokosekana.",
+  "sub": "Msaidizi anasoma zabuni za ujenzi za umma kwa niaba yako na kuzilinganisha na wasifu wa kampuni yako.",
+  "cta": "Fungua akaunti bure",
+  "login": "Ingia",
+  "doesTitle": "Msaidizi anafanya nini",
+  "does1": "Anaorodhesha zabuni zilizokaguliwa na mtaalamu wa ununuzi, pamoja na ukurasa ambao kila sharti linatoka.",
+  "does2": "Anakuambia Ndiyo, Bado au Hapana, na nini kimetimizwa, kinakosekana au hakiko wazi.",
+  "does3": "Anahifadhi hati zako kwenye kabati la siri na kukukumbusha kabla hazijaisha muda.",
+  "doesNotTitle": "Msaidizi hafanyi kamwe",
+  "not1": "Hakuahidi kamwe kwamba utashinda zabuni.",
+  "not2": "Hakuombi kamwe nenosiri lako la NeST na hawasilishi zabuni kwa niaba yako.",
+  "not3": "Hatungi masharti. Akiwa na shaka, anasema “Kagua mwenyewe”.",
+  "privacy": "Taarifa za kampuni yako ni siri. Ni kampuni yako tu inayoweza kuziona."
+ },
+ "auth": {
+  "loginTitle": "Ingia",
+  "signupTitle": "Fungua akaunti yako",
+  "email": "Barua pepe",
+  "password": "Nenosiri",
+  "wait": "Tafadhali subiri…",
+  "login": "Ingia",
+  "signup": "Jisajili",
+  "magicTitle": "Nitumie kiungo cha kuingia kwa barua pepe",
+  "magicSend": "Tuma kiungo",
+  "magicSent": "Ikiwa akaunti ipo kwa barua pepe hiyo, kiungo cha kuingia kimetumwa.",
+  "noAccount": "Huna akaunti?",
+  "haveAccount": "Una akaunti tayari?",
+  "fullName": "Jina lako kamili",
+  "passwordHint": "Angalau herufi 8.",
+  "language": "Lugha",
+  "accept": "Ninakubali masharti ya matumizi na Msaidizi kuhifadhi taarifa za kampuni yangu kwa siri, kama ilivyoelezwa kwenye taarifa ya ulinzi wa taarifa binafsi (Sheria ya Ulinzi wa Taarifa Binafsi, 2022).",
+  "checkEmailTitle": "Angalia barua pepe yako",
+  "checkEmail": "Tumekutumia kiungo cha kuthibitisha. Kifungue ili kuwezesha akaunti yako.",
+  "errors": {
+   "missing": "Weka barua pepe na nenosiri.",
+   "invalid": "Barua pepe au nenosiri si sahihi.",
+   "link": "Kiungo si sahihi au kimeisha muda. Jaribu tena.",
+   "terms": "Tafadhali kubali masharti ili kuendelea.",
+   "weak": "Tumia barua pepe sahihi na nenosiri lenye angalau herufi 8.",
+   "failed": "Imeshindikana kufungua akaunti. Jaribu tena au tumia barua pepe nyingine."
+  }
+ },
+ "start": {
+  "title": "Weka taarifa za kampuni yako",
+  "subtitle": "Inachukua kama dakika 10. Unaweza kusimama na kuendelea baadaye.",
+  "error": "Imeshindikana kuunda kampuni. Kagua jina na ujaribu tena.",
+  "name": "Jina la kampuni",
+  "region": "Mkoa",
+  "referral": "Ulisikia kuhusu Msaidizi wapi?",
+  "submit": "Endelea",
+  "referrals": {
+   "friend": "Rafiki au mfanyakazi mwenzako",
+   "association": "Chama cha wakandarasi",
+   "crb_training": "Mafunzo ya CRB",
+   "social_media": "Mitandao ya kijamii",
+   "bank": "Benki",
+   "other": "Nyingine"
+  }
+ },
+ "profile": {
+  "title": "Wasifu wa kampuni",
+  "completeness": "Wasifu umekamilika kwa {pct}%",
+  "done": "Imekamilika",
+  "todo": "Haijakamilika",
+  "signOut": "Toka",
+  "choose": "Chagua…",
+  "classN": "Daraja la {c}",
+  "moneyPlaceholder": "mf. 350,000,000 au 350m",
+  "moneyHint": "Kiasi kwa TZS. Unaweza kuandika 350m au 1.2b.",
+  "step": "Hatua {step} kati ya {total}",
+  "saved": "Imehifadhiwa.",
+  "save": "Hifadhi",
+  "saveNext": "Hifadhi na uendelee",
+  "next": "Endelea",
+  "finish": "Maliza",
+  "later": "Nitamalizia baadaye",
+  "specialGroupHint": "Baadhi ya zabuni zimetengwa kwa makundi maalum yaliyosajiliwa.",
+  "legalDocs": "Pakia cheti cha kodi (tax clearance), leseni ya biashara, NSSF, WCF na vyeti vingine kwenye kabati la hati ili Msaidizi aweze kukagua tarehe za kuisha muda.",
+  "openVault": "Fungua kabati la hati",
+  "sampleRow": "MFANO",
+  "delete": "Futa",
+  "sections": {
+   "basics": {
+    "title": "Taarifa za kampuni",
+    "hint": "Jina, namba ya BRELA, TIN, mahali"
+   },
+   "crb": {
+    "title": "Usajili wa CRB",
+    "hint": "Kundi na daraja"
+   },
+   "legal": {
+    "title": "Kodi na sheria",
+    "hint": "Hali ya kundi maalum na vyeti vya utii"
+   },
+   "projects": {
+    "title": "Uzoefu",
+    "hint": "Miradi iliyokamilika na inayoendelea"
+   },
+   "staff": {
+    "title": "Watumishi muhimu",
+    "hint": "Wahandisi, wasimamizi, sifa"
+   },
+   "equipment": {
+    "title": "Mitambo na vifaa",
+    "hint": "Vinavyomilikiwa au kukodishwa"
+   },
+   "finances": {
+    "title": "Fedha",
+    "hint": "Mauzo kwa mwaka na mikopo (credit lines)"
+   }
+  },
+  "lists": {
+   "crb": "Usajili wa CRB",
+   "projects": "Miradi",
+   "staff": "Watumishi",
+   "equipment": "Mitambo",
+   "financials": "Mauzo ya mwaka",
+   "credit": "Mikopo (credit lines)"
+  },
+  "add": {
+   "crb": "Ongeza usajili wa CRB",
+   "projects": "Ongeza mradi",
+   "staff": "Ongeza mtumishi",
+   "equipment": "Ongeza mtambo",
+   "financials": "Ongeza mauzo ya mwaka",
+   "credit": "Ongeza mkopo",
+   "save": "Ongeza"
+  },
+  "errors": {
+   "field": "Kagua sehemu hii: {field}",
+   "duplicate": "Taarifa hii tayari ipo (kwa mfano, mwaka uleule mara mbili).",
+   "failed": "Imeshindikana kuhifadhi. Jaribu tena."
+  },
+  "fields": {
+   "name": "Jina",
+   "brela_reg_no": "Namba ya usajili BRELA",
+   "tin": "TIN",
+   "vat_no": "Namba ya VAT",
+   "region": "Mkoa",
+   "district": "Wilaya",
+   "address": "Anwani",
+   "special_group": "Hali ya kundi maalum",
+   "category": "Kundi",
+   "class": "Daraja",
+   "reg_no": "Namba ya usajili",
+   "expiry_date": "Tarehe ya kuisha muda",
+   "client": "Mteja",
+   "value_tzs": "Thamani ya mkataba (TZS)",
+   "status": "Hali",
+   "role": "Nafasi yako",
+   "start_date": "Tarehe ya kuanza",
+   "end_date": "Tarehe ya kumaliza",
+   "remaining_value_tzs": "Thamani iliyobaki (TZS)",
+   "position": "Cheo",
+   "qualification": "Sifa za kitaaluma",
+   "years_experience": "Miaka ya uzoefu",
+   "professional_body": "Bodi ya kitaaluma (ERB, AQRB…)",
+   "type": "Aina",
+   "quantity": "Idadi",
+   "capacity": "Uwezo",
+   "ownership": "Inamilikiwa au imekodishwa",
+   "year": "Mwaka",
+   "turnover_tzs": "Mauzo (TZS)",
+   "bank": "Benki",
+   "amount_tzs": "Kiasi (TZS)",
+   "valid_until": "Halali hadi"
+  },
+  "options": {
+   "crbCategory": {
+    "building": "Majengo",
+    "civil": "Ujenzi wa kiraia",
+    "electrical": "Umeme",
+    "mechanical": "Mitambo",
+    "specialist": "Maalum"
+   },
+   "projectStatus": {
+    "completed": "Umekamilika",
+    "ongoing": "Unaendelea"
+   },
+   "projectRole": {
+    "main": "Mkandarasi mkuu",
+    "sub": "Mkandarasi mdogo",
+    "jv": "Mbia wa ubia"
+   },
+   "ownership": {
+    "owned": "Inamilikiwa",
+    "leased": "Imekodishwa"
+   },
+   "specialGroup": {
+    "none": "Si kundi maalum",
+    "women": "Kundi la wanawake",
+    "youth": "Kundi la vijana",
+    "pwd": "Watu wenye ulemavu",
+    "elderly": "Kundi la wazee"
+   }
+  }
+ },
+ "documents": {
+  "title": "Kabati la hati",
+  "subtitle": "Ni siri ya kampuni yako. Tunakukumbusha siku 30 na 7 kabla ya kuisha muda.",
+  "deleted": "Hati imefutwa.",
+  "add": "Ongeza hati",
+  "type": "Aina ya hati",
+  "docTitle": "Jina la hati",
+  "file": "Faili (PDF au picha)",
+  "fileHint": "Hadi MB 10. Si lazima: unaweza kuongeza faili baadaye.",
+  "issue": "Tarehe ya kutolewa",
+  "expiry": "Tarehe ya kuisha muda",
+  "save": "Hifadhi hati",
+  "saving": "Inahifadhi…",
+  "added": "Hati imehifadhiwa.",
+  "choose": "Chagua…",
+  "errors": {
+   "tooBig": "Faili ni kubwa kuliko MB 10.",
+   "type": "Tumia faili la PDF, JPG, PNG au WEBP.",
+   "upload": "Upakiaji umeshindikana. Kagua mtandao na ujaribu tena.",
+   "invalid": "Kagua sehemu zote na ujaribu tena.",
+   "dates": "Tarehe ya kuisha muda lazima iwe baada ya tarehe ya kutolewa."
+  },
+  "empty": "Bado hakuna hati. Anza na cheti cha kodi na cheti cha CRB.",
+  "expired": "Imeisha muda",
+  "expiresIn": "Inaisha baada ya siku {days}",
+  "valid": "Halali",
+  "noExpiry": "Haiishi muda",
+  "sample": "MFANO",
+  "issued": "Ilitolewa",
+  "expires": "Inaisha",
+  "open": "Fungua faili",
+  "noFile": "Hakuna faili",
+  "delete": "Futa"
+ },
+ "tenders": {
+  "title": "Zabuni",
+  "subtitle": "Zinaorodheshwa tu zabuni zilizokaguliwa na mtaalamu wa ununuzi.",
+  "verified": "Imekaguliwa na mtaalamu",
+  "closed": "Imefungwa",
+  "daysLeft": "Zimebaki siku {days}",
+  "sample": "MFANO",
+  "valueNotStated": "Thamani haijatajwa",
+  "classReq": "{cat} Daraja la {c}+",
+  "cat": {
+   "building": "Majengo",
+   "civil": "Ujenzi wa kiraia",
+   "electrical": "Umeme",
+   "mechanical": "Mitambo",
+   "specialist": "Maalum"
+  },
+  "closes": "Inafungwa",
+  "filters": "Vichujio",
+  "search": "Tafuta kwa jina",
+  "sector": "Sekta",
+  "all": "Zote",
+  "region": "Mkoa",
+  "buyer": "Mnunuzi",
+  "category": "Kundi la CRB",
+  "myClass": "Daraja langu la CRB",
+  "classN": "Daraja la {c}",
+  "closingWithin": "Inafungwa ndani ya",
+  "any": "Wakati wowote",
+  "nDays": "Siku {d}",
+  "showClosed": "Onyesha zilizofungwa",
+  "no": "Hapana",
+  "yes": "Ndiyo",
+  "valueMin": "Thamani ya chini (TZS)",
+  "valueMax": "Thamani ya juu (TZS)",
+  "includeUnstated": "Jumuisha “Thamani haijatajwa”",
+  "apply": "Tumia",
+  "clear": "Futa vichujio",
+  "count": "{n, plural, =0 {Hakuna zabuni} one {Zabuni 1} other {Zabuni #}}",
+  "empty": "Hakuna zabuni zinazolingana. Punguza vichujio."
+ },
+ "tender": {
+  "back": "Zabuni",
+  "verified": "Imekaguliwa na mtaalamu",
+  "closed": "Imefungwa",
+  "sample": "MFANO",
+  "buyer": "Mnunuzi",
+  "ref": "Namba ya kumbukumbu",
+  "closing": "Tarehe ya kufunga",
+  "daysLeft": "zimebaki siku {days}",
+  "value": "Makadirio ya thamani",
+  "valueNotStated": "Thamani haijatajwa",
+  "crb": "Daraja la CRB",
+  "classReq": "{cat} Daraja la {c} au zaidi",
+  "cat": {
+   "building": "Majengo",
+   "civil": "Ujenzi wa kiraia",
+   "electrical": "Umeme",
+   "mechanical": "Mitambo",
+   "specialist": "Maalum"
+  },
+  "notStated": "Haijatajwa",
+  "bidSecurity": "Dhamana ya zabuni",
+  "guarantee": "Dhamana ya benki",
+  "security": {
+   "guarantee": "Dhamana ya benki",
+   "declaration": "Tamko la dhamana (bila dhamana ya benki)",
+   "none": "Hakuna",
+   "not_stated": "Haijatajwa"
+  },
+  "siteVisit": "Kutembelea eneo / mkutano wa awali",
+  "mandatory": "lazima",
+  "clarification": "Mwisho wa kuomba ufafanuzi",
+  "jv": "Ubia unaruhusiwa",
+  "specialGroups": "Imetengwa kwa makundi maalum",
+  "method": "Njia ya ununuzi",
+  "region": "Mkoa",
+  "tri": {
+   "yes": "Ndiyo",
+   "no": "Hapana",
+   "not_stated": "Haijatajwa"
+  },
+  "checkError": "Imeshindikana kukagua. Jaribu tena.",
+  "changed": "Masharti yamebadilika baada ya ukaguzi wako wa mwisho. Bonyeza “Naweza kuomba?” tena.",
+  "lastCheck": "Ukaguzi wako wa mwisho",
+  "seeResult": "ona matokeo",
+  "verdict": {
+   "yes": "Ndiyo",
+   "not_yet": "Bado",
+   "no": "Hapana"
+  },
+  "label": {
+   "good_fit": "Inakufaa",
+   "needs_partner": "Unahitaji mbia",
+   "too_large": "Kubwa kwa sasa",
+   "check_manually": "Kagua mwenyewe"
+  },
+  "canIBid": "Naweza kuomba?",
+  "checking": "Inakagua…",
+  "disclaimer": "Huu ni mwongozo tu, kulingana na wasifu wako na masharti yaliyoidhinishwa na mtaalamu. Si uhakika. Soma zabuni yote kila mara.",
+  "keyFacts": "Mambo muhimu",
+  "requirements": "Masharti",
+  "noRequirements": "Bado hakuna masharti yaliyoidhinishwa. Soma zabuni mwenyewe.",
+  "kind": {
+   "crb_registration": "Usajili wa CRB",
+   "experience": "Uzoefu wa kazi zinazofanana",
+   "turnover": "Mauzo (turnover)",
+   "credit": "Mkopo / mali zinazoweza kutumika",
+   "staff": "Watumishi muhimu",
+   "equipment": "Mitambo na vifaa",
+   "document": "Hati",
+   "bid_security": "Dhamana ya zabuni",
+   "key_date": "Tarehe muhimu",
+   "eligibility": "Ustahiki",
+   "other": "Mengineyo"
+  },
+  "optional": "Si lazima",
+  "files": "Nyaraka za zabuni",
+  "document": "Nyaraka",
+  "addendum": "nyongeza",
+  "source": "Chanzo cha asili",
+  "noSubmit": "Msaidizi hawasilishi zabuni. Wasilisha kupitia NeST au kama zabuni inavyoelekeza. Usimpe mtu nenosiri lako la NeST."
+ },
+ "citation": {
+  "none": "Hakuna chanzo",
+  "source": "Chanzo",
+  "page": "ukurasa {page}",
+  "unverified": "nukuu haijathibitishwa"
+ },
+ "check": {
+  "title": "Naweza kuomba?",
+  "back": "Zabuni",
+  "stale": "Masharti ya zabuni yamebadilika baada ya ukaguzi huu. Kagua tena.",
+  "canIBid": "Naweza kuomba?",
+  "verdict": {
+   "yes": "Ndiyo",
+   "not_yet": "Bado",
+   "no": "Hapana"
+  },
+  "label": {
+   "good_fit": "Inakufaa",
+   "needs_partner": "Unahitaji mbia",
+   "too_large": "Kubwa kwa sasa",
+   "check_manually": "Kagua mwenyewe"
+  },
+  "met": "Imetimizwa",
+  "missing": "Inakosekana",
+  "unclear": "Haiko wazi",
+  "sample": "MFANO",
+  "whatNext": "Hatua zinazofuata",
+  "next": {
+   "documents": "Pakia au huisha hati zinazokosekana kwenye kabati lako.",
+   "profile": "Kamilisha wasifu wako ili tuweze kukagua kila sharti.",
+   "renewCrb": "Huisha usajili wako wa CRB kabla ya tarehe ya kufunga.",
+   "partner": "Fikiria mbia wa ubia atakayejaza mapungufu (huduma ya kutafuta wabia inakuja baadaye).",
+   "manual": "Soma vifungu vya zabuni vilivyoandikwa “Haiko wazi” na uvithibitishe mwenyewe.",
+   "prepare": "Andaa dhamana ya zabuni na zingatia tarehe muhimu zilizo hapa chini.",
+   "readAll": "Soma nyaraka yote ya zabuni kabla ya kuomba."
+  },
+  "group": {
+   "missing": "Inakosekana",
+   "unclear": "Haiko wazi: kagua mwenyewe",
+   "met": "Imetimizwa"
+  },
+  "kind": {
+   "crb_registration": "Usajili wa CRB",
+   "experience": "Uzoefu wa kazi zinazofanana",
+   "turnover": "Mauzo (turnover)",
+   "credit": "Mkopo / mali zinazoweza kutumika",
+   "staff": "Watumishi muhimu",
+   "equipment": "Mitambo na vifaa",
+   "document": "Hati",
+   "bid_security": "Dhamana ya zabuni",
+   "key_date": "Tarehe muhimu",
+   "eligibility": "Ustahiki",
+   "other": "Mengineyo",
+   "value_limit": "Thamani ya zabuni dhidi ya kikomo cha daraja lako"
+  },
+  "optional": "Si lazima",
+  "partnerCould": "Mbia wa ubia anaweza kujaza hili.",
+  "toPrepare": "Vya kuandaa",
+  "disclaimer": "Huu ni mwongozo, si uhakika kwamba unastahili au utashinda. Unatumia masharti yaliyoidhinishwa na mtaalamu na taarifa za wasifu wako tu. Soma zabuni yote kila mara.",
+  "checkedAt": "Imekaguliwa {date} · kanuni {v}",
+  "checking": "Inakagua…",
+  "recheck": "Kagua tena"
+ },
+ "home": {
+  "welcome": "Wasifu wako uko tayari. Kagua zabuni ujue kama unaweza kuomba.",
+  "title": "Mwanzo",
+  "profile": "Wasifu",
+  "expired": "Hati zilizoisha muda",
+  "expiring": "Zinaisha ndani ya siku 30",
+  "completeProfile": "Kamilisha wasifu wako",
+  "markRead": "Weka zote kuwa zimesomwa",
+  "alerts": "Taarifa",
+  "noteExpired": "“{title}” iliisha muda tarehe {date}. Ihuishe.",
+  "noteExpiring": "“{title}” inaisha baada ya siku {days}.",
+  "docsAttention": "Hati zinazohitaji kushughulikiwa",
+  "inDays": "siku {days}",
+  "allTenders": "Zabuni zote",
+  "closingSoon": "Zinafungwa ndani ya siku 14",
+  "noClosing": "Hakuna zabuni zinazofungwa ndani ya siku 14.",
+  "recentChecks": "Ukaguzi wako wa karibuni",
+  "label": {
+   "good_fit": "Inakufaa",
+   "needs_partner": "Unahitaji mbia",
+   "too_large": "Kubwa kwa sasa",
+   "check_manually": "Kagua mwenyewe"
+  },
+  "expiredBadge": "Imeisha muda"
+ }
+}
