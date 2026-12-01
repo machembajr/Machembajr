@@ -64,9 +64,30 @@ describe("company data isolation", () => {
     expect(data ?? []).toEqual([]);
   });
 
-  it("admin (staff) cannot read company private data either", async () => {
+  it("admin can READ company data (to verify companies)", async () => {
     const { data } = await admin.from("company_documents").select("id").eq("company_id", A_COMPANY);
-    expect(data).toEqual([]);
+    expect((data ?? []).length).toBeGreaterThan(0);
+  });
+
+  it("admin cannot CHANGE or DELETE company data", async () => {
+    const upd = await admin.from("companies").update({ name: "changed by admin" }).eq("id", A_COMPANY).select();
+    expect(upd.data ?? []).toEqual([]);
+    const del = await admin.from("company_staff").delete().eq("company_id", A_COMPANY).select();
+    expect(del.data ?? []).toEqual([]);
+  });
+
+  it("company users cannot list other companies' people or the admin log", async () => {
+    const people = await b.rpc("company_people", { p_company: A_COMPANY });
+    expect(people.data ?? []).toEqual([]);
+    const log = await b.from("admin_access_log").select("*").limit(1);
+    expect(log.data ?? []).toEqual([]);
+    const logIt = await b.rpc("log_admin_access", { p_company: A_COMPANY, p_action: "view_company" });
+    expect(logIt.error).not.toBeNull();
+  });
+
+  it("company users cannot grant themselves a staff role", async () => {
+    const r = await a.rpc("set_staff_role", { p_email: "sample.owner.a@example.com", p_role: "admin" });
+    expect(r.error).not.toBeNull();
   });
 
   it("anonymous visitors see nothing", async () => {

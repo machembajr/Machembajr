@@ -57,7 +57,7 @@ export default async function CheckPage({ params }: PageProps<"/app/tenders/[id]
   if (check.verdict === "yes") next.push({ text: t("next.readAll") });
 
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <PageHeader title={t("title")} subtitle={tender.title} back={{ href: `/app/tenders/${id}`, label: t("back") }} />
       {stale && <div className="mb-3"><Notice tone="warn">{t("stale")}</Notice></div>}
 

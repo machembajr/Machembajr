@@ -22,7 +22,7 @@
   "not1": "Hakuahidi kamwe kwamba utashinda zabuni.",
   "not2": "Hakuombi kamwe nenosiri lako la NeST na hawasilishi zabuni kwa niaba yako.",
   "not3": "Hatungi masharti. Akiwa na shaka, anasema “Kagua mwenyewe”.",
-  "privacy": "Taarifa za kampuni yako ni siri. Ni kampuni yako tu inayoweza kuziona."
+  "privacy": "Taarifa za kampuni yako ni siri: kampuni nyingine haziwezi kuziona. Wasimamizi wa Msaidizi wanaweza kuziona ili kuthibitisha kampuni yako, na kila mara inarekodiwa."
  },
  "auth": {
   "loginTitle": "Ingia",
@@ -40,7 +40,7 @@
   "fullName": "Jina lako kamili",
   "passwordHint": "Angalau herufi 8.",
   "language": "Lugha",
-  "accept": "Ninakubali masharti ya matumizi na Msaidizi kuhifadhi taarifa za kampuni yangu kwa siri, kama ilivyoelezwa kwenye taarifa ya ulinzi wa taarifa binafsi (Sheria ya Ulinzi wa Taarifa Binafsi, 2022).",
+  "accept": "Ninakubali masharti ya matumizi na Msaidizi kuhifadhi taarifa za kampuni yangu kwa siri, kama ilivyoelezwa kwenye taarifa ya ulinzi wa taarifa binafsi (Sheria ya Ulinzi wa Taarifa Binafsi, 2022). Kampuni nyingine haziwezi kuona taarifa zangu. Wasimamizi wa Msaidizi wanaweza kuziona (bila kubadilisha) ili kuthibitisha kampuni yangu; kila mara wanapoziona inarekodiwa.",
   "checkEmailTitle": "Angalia barua pepe yako",
   "checkEmail": "Tumekutumia kiungo cha kuthibitisha. Kifungue ili kuwezesha akaunti yako.",
   "errors": {
@@ -78,7 +78,7 @@
   "choose": "Chagua…",
   "classN": "Daraja la {c}",
   "moneyPlaceholder": "mf. 350,000,000 au 350m",
-  "moneyHint": "Kiasi kwa TZS. Unaweza kuandika 350m au 1.2b.",
+  "moneyHint": "Kiasi kwa shilingi za Kitanzania. Koma zinaongezwa zenyewe.",
   "step": "Hatua {step} kati ya {total}",
   "saved": "Imehifadhiwa.",
   "save": "Hifadhi",
@@ -205,7 +205,10 @@
     "pwd": "Watu wenye ulemavu",
     "elderly": "Kundi la wazee"
    }
-  }
+  },
+  "edit": "Hariri",
+  "saveChanges": "Hifadhi mabadiliko",
+  "adminPanel": "Fungua ukurasa wa ukaguzi wa mtaalamu"
  },
  "documents": {
   "title": "Kabati la hati",
@@ -239,7 +242,11 @@
   "expires": "Inaisha",
   "open": "Fungua faili",
   "noFile": "Hakuna faili",
-  "delete": "Futa"
+  "delete": "Futa",
+  "edit": "Hariri",
+  "saveChanges": "Hifadhi mabadiliko",
+  "changesSaved": "Mabadiliko yamehifadhiwa.",
+  "replaceHint": "Si lazima: chagua faili tu kama unataka kubadilisha lililopo."
  },
  "tenders": {
   "title": "Zabuni",

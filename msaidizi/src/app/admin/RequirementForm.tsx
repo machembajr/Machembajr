@@ -1,5 +1,6 @@
 import { Field, Input, Select, Textarea } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
+import { MoneyInput } from "@/components/MoneyInput";
 import { PARAM_FIELDS, REQ_KINDS, type ReqKind } from "@/lib/admin-params";
 import { roman } from "@/lib/format";
 import { saveRequirement } from "./actions";
@@ -33,8 +34,10 @@ export function RequirementForm({ tenderId, req, files, defaultKind }: { tenderI
             <Select name={`p_${f.name}`} defaultValue={pv(f.name)}><option value="">–</option>{[1, 2, 3, 4, 5, 6, 7].map((c) => <option key={c} value={c}>Class {roman(c)} ({c})</option>)}</Select>
           ) : f.type === "bool" ? (
             <Select name={`p_${f.name}`} defaultValue={pv(f.name)}><option value="">–</option><option value="true">yes</option><option value="false">no</option></Select>
+          ) : f.type === "money" ? (
+            <MoneyInput name={`p_${f.name}`} defaultValue={pv(f.name) || null} />
           ) : (
-            <Input name={`p_${f.name}`} defaultValue={pv(f.name)} inputMode={f.type === "text" ? undefined : "decimal"} />
+            <Input name={`p_${f.name}`} defaultValue={pv(f.name)} inputMode={f.type === "text" ? undefined : "numeric"} />
           )}
         </Field>
       ))}

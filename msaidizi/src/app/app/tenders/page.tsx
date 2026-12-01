@@ -5,6 +5,7 @@ import { isoInDays, parseTzs, roman } from "@/lib/format";
 import { CRB_CATEGORIES } from "@/lib/profile";
 import { Empty, Field, Input, LinkButton, PageHeader, Select } from "@/components/ui";
 import { TenderCard } from "@/components/TenderCard";
+import { MoneyInput } from "@/components/MoneyInput";
 
 export default async function TendersPage({ searchParams }: PageProps<"/app/tenders">) {
   const sp = await searchParams;
@@ -79,8 +80,8 @@ export default async function TendersPage({ searchParams }: PageProps<"/app/tend
           <Field label={t("showClosed")}>
             <Select name="closed" defaultValue={str("closed")}><option value="">{t("no")}</option><option value="1">{t("yes")}</option></Select>
           </Field>
-          <Field label={t("valueMin")}><Input name="vmin" defaultValue={str("vmin")} inputMode="decimal" placeholder="100m" /></Field>
-          <Field label={t("valueMax")}><Input name="vmax" defaultValue={str("vmax")} inputMode="decimal" placeholder="1b" /></Field>
+          <Field label={t("valueMin")}><MoneyInput name="vmin" defaultValue={vmin !== null && !Number.isNaN(vmin) ? vmin : null} /></Field>
+          <Field label={t("valueMax")}><MoneyInput name="vmax" defaultValue={vmax !== null && !Number.isNaN(vmax) ? vmax : null} /></Field>
           <div className="col-span-2">
             <Field label={t("includeUnstated")}>
               <Select name="unstated" defaultValue={str("unstated")}><option value="">{t("yes")}</option><option value="0">{t("no")}</option></Select>
@@ -91,8 +92,8 @@ export default async function TendersPage({ searchParams }: PageProps<"/app/tend
         </form>
       </details>
       <p className="mb-2 text-sm text-muted">{t("count", { n: tenders?.length ?? 0 })}</p>
-      <ul className="space-y-2">
-        {(tenders ?? []).length === 0 && <Empty>{t("empty")}</Empty>}
+      <ul className="grid gap-2 md:grid-cols-2">
+        {(tenders ?? []).length === 0 && <li className="md:col-span-2"><Empty>{t("empty")}</Empty></li>}
         {((tenders ?? []) as unknown as TenderRow[]).map((x) => (
           <li key={x.id}><TenderCard t={x} href={`/app/tenders/${x.id}`} /></li>
         ))}

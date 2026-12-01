@@ -81,6 +81,20 @@ export async function addListRow(fd: FormData) {
   afterSave(section, fd, true);
 }
 
+export async function updateListRow(fd: FormData) {
+  const { supabase, company } = await requireCompany();
+  const listKey = String(fd.get("list") ?? "");
+  const def = LISTS[listKey];
+  const id = String(fd.get("id") ?? "");
+  if (!def || !id) redirect("/app/profile");
+  const section = sectionOfList(listKey);
+  const parsed = parseListForm(def, fd, parseTzs);
+  if (!parsed.ok) redirect(`/app/profile/${section}?error=field&field=${parsed.field}&list=${listKey}${wizardSuffix(fd)}`);
+  const { error } = await supabase.from(def.table).update(parsed.values).eq("id", id).eq("company_id", company.id);
+  if (error) redirect(`/app/profile/${section}?error=${error.code === "23505" ? "duplicate" : "failed"}&list=${listKey}${wizardSuffix(fd)}`);
+  redirect(`/app/profile/${section}?saved=1${wizardSuffix(fd)}`);
+}
+
 export async function deleteListRow(fd: FormData) {
   const { supabase, company } = await requireCompany();
   const def = LISTS[String(fd.get("list") ?? "")];
@@ -114,6 +128,36 @@ export async function registerDocument(fd: FormData): Promise<{ ok: boolean; err
     company_id: company.id, document_type_code: code, title, storage_path: path, issue_date: issue, expiry_date: expiry,
   });
   if (error) return { ok: false, error: "failed" };
+  revalidatePath("/app/documents");
+  revalidatePath("/app");
+  return { ok: true };
+}
+
+/** Edit a document's type, title, dates and (optionally) replace its file. */
+export async function updateDocument(fd: FormData): Promise<{ ok: boolean; error?: string }> {
+  const { supabase, company } = await requireCompany();
+  const id = String(fd.get("id") ?? "");
+  const code = String(fd.get("document_type_code") ?? "");
+  const title = String(fd.get("title") ?? "").trim().slice(0, 200);
+  const newPath = String(fd.get("storage_path") ?? "") || null;
+  const issue = String(fd.get("issue_date") ?? "") || null;
+  const expiry = String(fd.get("expiry_date") ?? "") || null;
+  const dateOk = (d: string | null) => d === null || /^\d{4}-\d{2}-\d{2}$/.test(d);
+  if (!id || !code || !title || !dateOk(issue) || !dateOk(expiry)) return { ok: false, error: "invalid" };
+  if (issue && expiry && expiry < issue) return { ok: false, error: "dates" };
+  if (newPath && !newPath.startsWith(`${company.id}/`)) return { ok: false, error: "invalid" };
+
+  const { data: doc } = await supabase.from("company_documents").select("id,storage_path")
+    .eq("id", id).eq("company_id", company.id).maybeSingle();
+  if (!doc) return { ok: false, error: "invalid" };
+
+  const { error } = await supabase.from("company_documents").update({
+    document_type_code: code, title, issue_date: issue, expiry_date: expiry,
+    ...(newPath ? { storage_path: newPath } : {}),
+  }).eq("id", doc.id);
+  if (error) return { ok: false, error: "failed" };
+  // A replaced file is removed only after the row points at the new one.
+  if (newPath && doc.storage_path) await supabase.storage.from("company-docs").remove([doc.storage_path]);
   revalidatePath("/app/documents");
   revalidatePath("/app");
   return { ok: true };

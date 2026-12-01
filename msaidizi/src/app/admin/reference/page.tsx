@@ -4,6 +4,7 @@ import { CRB_CATEGORIES, REGIONS } from "@/lib/profile";
 import { addBuyer, saveClassLimit } from "../actions";
 import { Badge, Card, Field, Input, Notice, PageHeader, SectionTitle, Select } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
+import { MoneyInput } from "@/components/MoneyInput";
 
 export default async function Reference({ searchParams }: PageProps<"/admin/reference">) {
   const sp = await searchParams;
@@ -46,7 +47,7 @@ export default async function Reference({ searchParams }: PageProps<"/admin/refe
           <form action={saveClassLimit} className="mt-3 grid gap-3 sm:grid-cols-2">
             <Field label="Category"><Select name="category">{CRB_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</Select></Field>
             <Field label="Class"><Select name="class">{[1, 2, 3, 4, 5, 6, 7].map((c) => <option key={c} value={c}>Class {roman(c)}</option>)}</Select></Field>
-            <Field label="Max contract value (TZS)" hint="Empty = no upper limit"><Input name="max_contract_value_tzs" inputMode="decimal" /></Field>
+            <Field label="Max contract value (TZS)" hint="Empty = no upper limit"><MoneyInput name="max_contract_value_tzs" /></Field>
             <Field label="Source (document, date)"><Input name="source" required /></Field>
             <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="verified" className="size-5 accent-brand" /> I verified this against the current official CRB figures</label>
             <div className="sm:col-span-2"><SubmitButton className="w-full">Save limit</SubmitButton></div>

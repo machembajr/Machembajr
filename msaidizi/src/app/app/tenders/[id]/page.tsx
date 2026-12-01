@@ -47,7 +47,7 @@ export default async function TenderDetail({ params, searchParams }: PageProps<"
   ];
 
   return (
-    <div>
+    <div className="mx-auto max-w-3xl">
       <PageHeader title={tender.title} back={{ href: "/app/tenders", label: t("back") }}
         subtitle={<span className="flex flex-wrap gap-1.5 pt-1">
           <Badge tone="info">✓ {t("verified")}</Badge>

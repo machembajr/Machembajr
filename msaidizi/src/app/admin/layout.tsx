@@ -7,10 +7,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const { role } = await requireStaff();
   const company = await getMyCompany();
   const nav = [
-    ["/admin", "Queue"], ["/admin/tenders/new", "New tender"], ["/admin/reference", "Reference data"], ["/admin/accuracy", "Accuracy"],
+    ["/admin", "Queue"], ["/admin/companies", "Companies"], ["/admin/tenders/new", "New tender"], ["/admin/reference", "Reference data"], ["/admin/accuracy", "Accuracy"], ["/admin/team", "Team"],
   ];
   return (
-    <div className="mx-auto min-h-dvh max-w-4xl">
+    <div className="mx-auto min-h-dvh max-w-6xl">
       <header className="sticky top-0 z-10 border-b border-line bg-white px-4 py-2">
         <div className="flex items-center justify-between">
           <Link href="/admin" className="font-extrabold text-brand">Msaidizi · Expert review</Link>

@@ -2,22 +2,30 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { registerDocument } from "@/app/app/actions";
+import { registerDocument, updateDocument } from "@/app/app/actions";
 import { Button, Field, Input, Notice, Select } from "./ui";
 
 const MAX = 10 * 1024 * 1024;
 const OK_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
 
-type Labels = Record<
+export type DocLabels = Record<
   "add" | "type" | "title" | "file" | "fileHint" | "issue" | "expiry" | "save" | "saving" | "errTooBig" | "errType" |
   "errUpload" | "errInvalid" | "errDates" | "done" | "choose", string>;
 
-export function DocUpload({ companyId, types, labels }: {
+export type ExistingDoc = {
+  id: string; document_type_code: string; title: string; issue_date: string | null; expiry_date: string | null; hasFile: boolean;
+};
+
+/** Add a new document, or (with `existing`) edit one: type, title, dates, optional replacement file. */
+export function DocUpload({ companyId, types, labels, existing, summary }: {
   companyId: string;
   types: { code: string; name: string; hasExpiry: boolean }[];
-  labels: Labels;
+  labels: DocLabels;
+  existing?: ExistingDoc;
+  /** Text of the expand button; defaults to "+ Add a document". */
+  summary?: string;
 }) {
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(existing?.document_type_code ?? "");
   const [msg, setMsg] = useState<{ tone: "bad" | "good"; text: string } | null>(null);
   const [pending, start] = useTransition();
   const router = useRouter();
@@ -41,21 +49,26 @@ export function DocUpload({ companyId, types, labels }: {
       }
       fd.delete("file");
       if (path) fd.set("storage_path", path);
-      const res = await registerDocument(fd);
+      if (existing) fd.set("id", existing.id);
+      const res = existing ? await updateDocument(fd) : await registerDocument(fd);
       if (!res.ok) {
         if (path) await createClient().storage.from("company-docs").remove([path]);
         return setMsg({ tone: "bad", text: res.error === "dates" ? labels.errDates : labels.errInvalid });
       }
-      form.reset();
-      setCode("");
+      if (!existing) {
+        form.reset();
+        setCode("");
+      }
       setMsg({ tone: "good", text: labels.done });
       router.refresh();
     });
   }
 
   return (
-    <details className="rounded-2xl border border-line bg-white p-4">
-      <summary className="font-semibold text-brand">+ {labels.add}</summary>
+    <details className={existing ? "" : "rounded-2xl border border-line bg-white p-4"}>
+      <summary className={existing ? "inline-flex min-h-9 items-center text-sm font-semibold text-brand" : "font-semibold text-brand"}>
+        {summary ?? `+ ${labels.add}`}
+      </summary>
       <form onSubmit={onSubmit} className="mt-3 space-y-3">
         {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
         <Field label={labels.type}>
@@ -65,14 +78,16 @@ export function DocUpload({ companyId, types, labels }: {
           </Select>
         </Field>
         <Field label={labels.title}>
-          <Input name="title" required maxLength={200} defaultValue={types.find((x) => x.code === code)?.name ?? ""} key={code} />
+          <Input name="title" required maxLength={200}
+            defaultValue={existing && code === existing.document_type_code ? existing.title : types.find((x) => x.code === code)?.name ?? ""}
+            key={code} />
         </Field>
         <Field label={labels.file} hint={labels.fileHint}>
           <Input name="file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="py-2" />
         </Field>
         <div className="grid grid-cols-2 gap-3">
-          <Field label={labels.issue}><Input name="issue_date" type="date" /></Field>
-          <Field label={labels.expiry}><Input name="expiry_date" type="date" required={hasExpiry} /></Field>
+          <Field label={labels.issue}><Input name="issue_date" type="date" defaultValue={existing?.issue_date ?? ""} /></Field>
+          <Field label={labels.expiry}><Input name="expiry_date" type="date" required={hasExpiry} defaultValue={existing?.expiry_date ?? ""} /></Field>
         </div>
         <Button type="submit" className="w-full" disabled={pending}>{pending ? labels.saving : labels.save}</Button>
       </form>

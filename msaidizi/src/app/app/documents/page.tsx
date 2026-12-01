@@ -4,7 +4,7 @@ import { fmtDate, todayDar } from "@/lib/format";
 import { expiryState } from "@/lib/expiry";
 import { deleteDocument } from "../actions";
 import { Badge, Card, Empty, Notice, PageHeader } from "@/components/ui";
-import { DocUpload } from "@/components/DocUpload";
+import { DocUpload, type DocLabels } from "@/components/DocUpload";
 
 export default async function DocumentsPage({ searchParams }: PageProps<"/app/documents">) {
   const sp = await searchParams;
@@ -20,23 +20,22 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/app/do
     return ty ? (locale === "sw" ? ty.name_sw : ty.name_en) : code;
   };
   const today = todayDar();
+  const typeOptions = (types ?? []).map((x) => ({ code: x.code, name: locale === "sw" ? x.name_sw : x.name_en, hasExpiry: x.has_expiry }));
+  const labels: DocLabels = {
+    add: t("add"), type: t("type"), title: t("docTitle"), file: t("file"), fileHint: t("fileHint"),
+    issue: t("issue"), expiry: t("expiry"), save: t("save"), saving: t("saving"),
+    errTooBig: t("errors.tooBig"), errType: t("errors.type"), errUpload: t("errors.upload"),
+    errInvalid: t("errors.invalid"), errDates: t("errors.dates"), done: t("added"), choose: t("choose"),
+  };
+  const editLabels: DocLabels = { ...labels, save: t("saveChanges"), done: t("changesSaved"), fileHint: t("replaceHint") };
 
   return (
     <div>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
       {sp.deleted && <div className="mb-3"><Notice tone="good">{t("deleted")}</Notice></div>}
-      <DocUpload
-        companyId={company.id}
-        types={(types ?? []).map((x) => ({ code: x.code, name: locale === "sw" ? x.name_sw : x.name_en, hasExpiry: x.has_expiry }))}
-        labels={{
-          add: t("add"), type: t("type"), title: t("docTitle"), file: t("file"), fileHint: t("fileHint"),
-          issue: t("issue"), expiry: t("expiry"), save: t("save"), saving: t("saving"),
-          errTooBig: t("errors.tooBig"), errType: t("errors.type"), errUpload: t("errors.upload"),
-          errInvalid: t("errors.invalid"), errDates: t("errors.dates"), done: t("added"), choose: t("choose"),
-        }}
-      />
-      <ul className="mt-4 space-y-2">
-        {(docs ?? []).length === 0 && <Empty>{t("empty")}</Empty>}
+      <DocUpload companyId={company.id} types={typeOptions} labels={labels} />
+      <ul className="mt-4 grid items-start gap-2 md:grid-cols-2">
+        {(docs ?? []).length === 0 && <li className="md:col-span-2"><Empty>{t("empty")}</Empty></li>}
         {(docs ?? []).map((d) => {
           const e = expiryState(d.expiry_date, today);
           return (
@@ -61,12 +60,21 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/app/do
                 </div>
                 <div className="flex items-center justify-between">
                   {d.storage_path ? (
-                    <a href={`/app/documents/${d.id}/open`} target="_blank" rel="noopener" className="min-h-9 text-sm font-semibold text-brand">{t("open")}</a>
+                    <a href={`/app/documents/${d.id}/open`} target="_blank" rel="noopener" className="inline-flex min-h-9 items-center text-sm font-semibold text-brand">{t("open")}</a>
                   ) : <span className="text-xs text-muted">{t("noFile")}</span>}
                   <form action={deleteDocument}>
                     <input type="hidden" name="id" value={d.id} />
                     <button className="min-h-9 text-sm font-medium text-bad">{t("delete")}</button>
                   </form>
+                </div>
+                <div className="border-t border-line pt-1">
+                  <DocUpload
+                    companyId={company.id}
+                    types={typeOptions}
+                    labels={editLabels}
+                    summary={`✎ ${t("edit")}`}
+                    existing={{ id: d.id, document_type_code: d.document_type_code, title: d.title, issue_date: d.issue_date, expiry_date: d.expiry_date, hasFile: !!d.storage_path }}
+                  />
                 </div>
               </Card>
             </li>

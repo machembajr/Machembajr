@@ -4,12 +4,15 @@ import { fmtDate } from "@/lib/format";
 import { locateQuote, REQ_KINDS, type ReqKind } from "@/lib/admin-params";
 import { aiConfigured } from "@/lib/extraction/claude";
 import { KIND_ORDER } from "@/lib/tenders";
-import { applyFacts, publishTender, reviewRequirement, runExtraction, unpublishTender, updateTender } from "../../actions";
+import { applyFacts, approveVerified, publishTender, reviewRequirement, runExtraction, unpublishTender, updateTender } from "../../actions";
 import { Badge, Button, Card, Notice, PageHeader, SectionTitle, type Tone } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
 import { TenderFileUpload } from "@/components/TenderFileUpload";
 import { TenderForm } from "../../TenderForm";
 import { RequirementForm } from "../../RequirementForm";
+
+// AI extraction runs as a server action on this page; allow up to 5 minutes on Vercel.
+export const maxDuration = 300;
 
 const REVIEW_TONE: Record<string, Tone> = { ai_draft: "warn", approved: "good", edited: "good", added_by_expert: "info", rejected: "bad" };
 const PUBLISH_PROBLEMS: Record<string, string> = {
@@ -47,6 +50,7 @@ export default async function AdminTender({ params, searchParams }: PageProps<"/
     (a.review_status === "ai_draft" ? 0 : 1) - (b.review_status === "ai_draft" ? 0 : 1) ||
     KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
   const drafts = (reqs ?? []).filter((r) => r.review_status === "ai_draft").length;
+  const easyDrafts = (reqs ?? []).filter((r) => r.review_status === "ai_draft" && r.citation_verified && r.confidence === "high").length;
   const latestRun = runs?.[0];
   const facts = ((latestRun?.raw_output as { facts?: Fact[] } | null)?.facts ?? []);
   const notFoundList = ((latestRun?.raw_output as { not_found?: string[] } | null)?.not_found ?? []);
@@ -74,6 +78,7 @@ export default async function AdminTender({ params, searchParams }: PageProps<"/
         {sp.applied && <Notice tone="good">{String(sp.applied)} verified facts applied to the tender. Check the details below.</Notice>}
         {sp.reqsaved && <Notice tone="good">Requirement saved. Citation verified against the PDF text.</Notice>}
         {sp.requnverified && <Notice tone="warn">Requirement saved, but the quote was not found on that page. It shows as unverified.</Notice>}
+        {sp.bulk && <Notice tone="good">{String(sp.bulk)} verified, high-confidence items approved. Check the remaining drafts one by one.</Notice>}
         {sp.published && <Notice tone="good">Published. Companies can now see this tender.</Notice>}
         {problems.length > 0 && <Notice tone="bad"><strong>Cannot publish yet:</strong><ul className="list-disc pl-5">{problems.map((p) => <li key={p}>{PUBLISH_PROBLEMS[p] ?? p}</li>)}</ul></Notice>}
       </div>
@@ -152,6 +157,15 @@ export default async function AdminTender({ params, searchParams }: PageProps<"/
 
       <SectionTitle>4 · Review requirements</SectionTitle>
       <div id="review" className="space-y-3">
+        {easyDrafts > 0 && (
+          <Card className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm">{easyDrafts} draft(s) have a verified quote and high confidence.</span>
+            <form action={approveVerified}>
+              <input type="hidden" name="tender_id" value={id} />
+              <SubmitButton variant="secondary">Approve all {easyDrafts}</SubmitButton>
+            </form>
+          </Card>
+        )}
         {sorted.map((r) => {
           const loc = locateQuote(pageText(r.source_file_id, r.source_page) ?? "", r.source_quote);
           return (

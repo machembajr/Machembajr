@@ -22,7 +22,7 @@
   "not1": "It never promises that you will win a tender.",
   "not2": "It never asks for your NeST password and never submits bids for you.",
   "not3": "It never invents requirements. If unsure, it says “Check manually”.",
-  "privacy": "Your company data is private. Only your company can see it."
+  "privacy": "Your company data is private: other companies never see it. Msaidizi administrators may view it to verify your company, and every view is logged."
  },
  "auth": {
   "loginTitle": "Log in",
@@ -40,7 +40,7 @@
   "fullName": "Your full name",
   "passwordHint": "At least 8 characters.",
   "language": "Language",
-  "accept": "I agree to the terms of use and to Msaidizi storing my company data privately, as described in the data protection notice (Personal Data Protection Act, 2022).",
+  "accept": "I agree to the terms of use and to Msaidizi storing my company data privately, as described in the data protection notice (Personal Data Protection Act, 2022). Other companies never see my data. Msaidizi administrators may view it, read-only, to verify my company; every view is logged.",
   "checkEmailTitle": "Check your email",
   "checkEmail": "We sent you a confirmation link. Open it to activate your account.",
   "errors": {
@@ -78,7 +78,7 @@
   "choose": "Choose…",
   "classN": "Class {c}",
   "moneyPlaceholder": "e.g. 350,000,000 or 350m",
-  "moneyHint": "Amount in TZS. You can type 350m or 1.2b.",
+  "moneyHint": "Amount in Tanzanian shillings. Commas are added for you.",
   "step": "Step {step} of {total}",
   "saved": "Saved.",
   "save": "Save",
@@ -205,7 +205,10 @@
     "pwd": "Persons with disabilities",
     "elderly": "Elderly group"
    }
-  }
+  },
+  "edit": "Edit",
+  "saveChanges": "Save changes",
+  "adminPanel": "Open the expert review panel"
  },
  "documents": {
   "title": "Document vault",
@@ -239,7 +242,11 @@
   "expires": "Expires",
   "open": "Open file",
   "noFile": "No file attached",
-  "delete": "Delete"
+  "delete": "Delete",
+  "edit": "Edit",
+  "saveChanges": "Save changes",
+  "changesSaved": "Changes saved.",
+  "replaceHint": "Optional: choose a file only if you want to replace the current one."
  },
  "tenders": {
   "title": "Tenders",
